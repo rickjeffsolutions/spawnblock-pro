@@ -1,0 +1,98 @@
+# requirements.txt — spawnblock-pro
+# última vez que toqué esto fue a las 2am un martes
+# please read before adding things, we have 3 duplicates already
+
+flask==2.3.3
+flask-sqlalchemy==3.0.5
+flask-login==0.6.2
+flask-wtf==1.2.1
+flask-cors==4.0.0
+flask-mail==0.9.1
+werkzeug==2.3.7
+
+# database
+psycopg2-binary==2.9.7
+sqlalchemy==2.0.20
+alembic==1.11.3
+
+# auth
+bcrypt==4.0.1
+pyjwt==2.8.0
+pyotp==2.9.0
+cryptography==41.0.3
+
+# HTTP clients — Dmitri uses httpx, I use requests, we never agreed
+requests==2.31.0
+httpx==0.24.1
+urllib3==2.0.4
+
+# compliance + reporting (USDA state-by-state substrate regs)
+reportlab==4.0.4
+fpdf2==2.7.6
+openpyxl==3.1.2
+python-docx==0.8.11
+
+# stripe — subscriptions, pro tier
+stripe==5.5.0
+
+# background tasks — moved off rq after the Great Redis Incident of May
+celery==5.3.1
+redis==4.6.0
+kombu==5.3.1
+
+# env + config
+python-dotenv==1.0.0
+pydantic==2.3.0
+pydantic-settings==2.0.3
+
+# qr codes for batch labels, Fatima wanted this, idk why
+qrcode==7.4.2
+pillow==10.0.1
+python-barcode==0.15.1
+
+# i18n, we support 4 locales allegedly
+babel==2.12.1
+pytz==2023.3
+
+# twilio — TODO blocked on #338 since forever, Fatima still waiting on the procurement PO
+# twilio==8.5.0
+
+# -----------------------------------------------------------------------
+# LEGACY / ML BLOCK — ne trogay eto, ne shutuyu
+# Yusuf started a contamination-prediction model back in Q1
+# said he needed these, never pushed the actual training code
+# been here for 4 months. on lui demandera plus tard.
+# -----------------------------------------------------------------------
+tensorflow==2.13.0
+keras==2.13.1
+numpy==1.24.3
+pandas==2.0.3
+scikit-learn==1.3.0
+matplotlib==3.7.2
+joblib==1.3.2
+# TODO: ask Yusuf if he actually needs seaborn or if it was a copy-paste — #SPAWN-221
+seaborn==0.12.2
+
+# -----------------------------------------------------------------------
+
+# websocket stuff for the live dashboard (humidity sensors feed into this)
+flask-socketio==5.3.4
+python-socketio==5.8.0
+gevent==23.9.1
+gevent-websocket==0.10.1
+
+# testing — split into requirements-dev.txt one day, I keep forgetting
+pytest==7.4.0
+pytest-flask==1.2.0
+pytest-cov==4.1.0
+coverage==7.3.0
+factory-boy==3.3.0
+faker==19.3.1
+
+# linting etc — again, should be dev only, alguien lo mueva por favor
+black==23.7.0
+flake8==6.1.0
+isort==5.12.0
+
+# why does this have to be here for flask-mail to work on staging idk
+blinker==1.6.2
